@@ -1,19 +1,25 @@
- This project is a Streamlit-based web application that uses LangChain, Groq LLMs, and custom document loaders to summarize content from YouTube videos and web pages in real-time.
+# URL Content Summarizer
 
-🧾 Built as part of an MBA in Artificial Intelligence & Machine Learning Dissertation.
+A Python and Streamlit project that turns public web articles and available YouTube captions into concise, readable summaries. It uses LangChain to structure the model request and Groq for inference.
 
-📌 Features
-🔗 Input a URL (YouTube or web article)
+## Run locally
 
-🔐 Enter Groq API key securely (password-type input)
+```bash
+python -m venv .venv
+# Activate the virtual environment for your OS
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-🤖 Uses Groq’s LLaMA3-8B model for high-speed, low-latency summaries
+Enter a Groq API key in the sidebar or set `GROQ_API_KEY` locally. Paste a public article or YouTube URL, then generate a summary. The default model is `llama-3.1-8b-instant`; `GROQ_MODEL` can override it.
 
-📄 Supports YouTube Transcript and Unstructured Web Content
+## How it works
 
-📊 Built using LangChain's Summarization Chain
+1. Validate the URL and identify whether it points to YouTube.
+2. Extract webpage text or available English/Hindi captions.
+3. Pass a bounded amount of source text to a LangChain/Groq model.
+4. Display the summary and offer a text download.
 
-💻 Clean and interactive Streamlit UI
+Limitations: inaccessible pages, redirects, missing captions, JavaScript-only content and provider limits may prevent extraction. Long content is truncated transparently. Summaries can contain errors; verify important facts against the source.
 
-📦 Easily deployable on Streamlit Cloud
-
+This is a local portfolio application, not an internet-facing URL-fetching service. Public hosting requires robust network egress restrictions and additional abuse protection. Source text is sent to Groq; never submit confidential data or commit API keys.
